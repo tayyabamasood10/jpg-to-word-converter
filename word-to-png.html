@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Convert Word to PNG | JPG to Word Converter</title>
+  <meta name="description" content="Turn every page of a Word document (.docx) into a sharp PNG image." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-tool="word2png">
+  <!-- ========== Header ========== -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" data-page="index.html" class="logo" dir="ltr">
+        <span class="logo-a">JPG</span><span class="logo-to">to</span><span class="logo-b">Word</span>
+      </a>
+      <select id="langSelect" class="lang-select" aria-label="Language">
+        <option value="en">English</option>
+        <option value="de">Deutsch</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="id">Indonesia</option>
+        <option value="it">Italiano</option>
+        <option value="ja">日本語</option>
+        <option value="ko">한국어</option>
+        <option value="nl">Nederlands</option>
+        <option value="pl">Polski</option>
+        <option value="pt">Português</option>
+        <option value="ru">Русский</option>
+        <option value="tr">Türkçe</option>
+        <option value="uk">Українська</option>
+        <option value="vi">Tiếng Việt</option>
+        <option value="zh">中文</option>
+        <option value="ur">اردو</option>
+        <option value="ar">العربية</option>
+        <option value="hi">हिन्दी</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- ========== Tool ========== -->
+  <section class="tool-area">
+    <div class="container">
+      <h1 id="toolTitle">Convert Word to PNG</h1>
+      <p class="intro"><span id="toolDesc">Turn every page of a Word document (.docx) into a sharp PNG image.</span> <span data-i18n-html="lead_html"><strong>Everything is converted inside your browser</strong>, so your files are never uploaded anywhere.</span></p>
+      <ul class="steps">
+        <li id="step1">Click <b>SELECT FILES</b> to pick up to 20 Word (.docx) files, or drag them into the box below.</li>
+        <li data-i18n-html="step2_html">Click <b>CONVERT</b>, then save each file one by one or press <b>SAVE ALL</b> to get them all in a ZIP.</li>
+      </ul>
+
+      <nav class="tabs" aria-label="Tools">
+        <a class="tab" href="index.html" data-page="index.html" data-i18n="tab_jpg2word">JPG to Word</a>
+        <a class="tab" href="png-to-word.html" data-page="png-to-word.html" data-i18n="tab_png2word">PNG to Word</a>
+        <a class="tab active" href="word-to-png.html" data-page="word-to-png.html" data-i18n="tab_word2png">Word to PNG</a>
+        <a class="tab" href="word-to-jpg.html" data-page="word-to-jpg.html" data-i18n="tab_word2jpg">Word to JPG</a>
+      </nav>
+
+      <div class="panel">
+        <div class="btn-row">
+          <button class="btn btn-primary" id="selectBtn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16V8"/><path d="m8.5 11.5 3.5-3.5 3.5 3.5"/></svg>
+            <span data-i18n="btn_select">Select files</span>
+          </button>
+          <button class="btn btn-slate" id="clearBtn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg>
+            <span data-i18n="btn_clear">Clear</span>
+          </button>
+        </div>
+
+        <input type="file" id="fileInput" multiple hidden />
+
+        <div class="dropzone" id="dropzone" tabindex="0">
+          <div class="dz-empty" id="dzEmpty">
+            <svg class="dz-icon" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+            <strong data-i18n="drop_title">Drop your files here</strong>
+            <span id="dzHint">Word (.docx) files · up to 20 files</span>
+          </div>
+          <div class="file-grid" id="fileGrid"></div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="convertBtn" disabled>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9.5 14.5 2 2 3.5-4"/></svg>
+            <span id="convertLabel" data-i18n="btn_convert">Convert</span>
+          </button>
+          <button class="btn btn-cyan" id="saveAllBtn" disabled>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="m8.5 12.5 3.5 3.5 3.5-3.5"/></svg>
+            <span data-i18n="btn_saveall">Save all</span>
+          </button>
+        </div>
+        <div class="options hidden" id="qualityRow"><input type="range" id="quality" value="90" /><span id="qualityVal"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Content for this tool ========== -->
+  <article class="content">
+    <div class="container narrow">
+      <h2 data-i18n="word2png_h_guide">Word to PNG Converter: How It Works</h2>
+      <p data-i18n="word2png_p_intro">PNG is a lossless image format, so every letter and line stays perfectly sharp. This tool opens your Word document (.docx) in your browser and saves each page as a separate PNG image.</p>
+      <div class="note" data-i18n-html="word2png_note_html"><strong>One image per page:</strong> A 3-page Word document gives you 3 PNG images named after your file: report-1.png, report-2.png and report-3.png.</div>
+
+      <h2 data-i18n="word2png_h_why">Why Convert Word to PNG?</h2>
+      <p data-i18n="word2png_p_why">A PNG image looks exactly the same on every device, even without Microsoft Word. Converting Word to PNG is useful when you want to:</p>
+      <ul>
+        <li data-i18n="word2png_li1">share a page on WhatsApp, Instagram or Facebook</li>
+        <li data-i18n="word2png_li2">add a document page to a presentation or website</li>
+        <li data-i18n="word2png_li3">send a document that others should not edit</li>
+        <li data-i18n="word2png_li4">keep text, tables and charts perfectly sharp</li>
+      </ul>
+
+      <h2 data-i18n="word2png_h_tips">PNG or JPG?</h2>
+      <p data-i18n="word2png_p_tips">Choose PNG when the page has small text, tables, charts or logos, because PNG keeps them crisp. PNG files are larger than JPG files. If you need a smaller file for sharing, use the Word to JPG converter instead.</p>
+
+      <h2 data-i18n="c_h_how">How to Convert Your Files</h2>
+      <ol>
+        <li data-i18n-html="word2png_how1_html">Click <b>Select files</b> or drag your Word file (.docx) into the box.</li>
+        <li data-i18n-html="how2_html">Click <b>Convert</b>.</li>
+        <li data-i18n-html="how3_html">Click <b>Save</b> under a file, or <b>Save all</b> to download everything as a ZIP.</li>
+      </ol>
+
+      <h2 data-i18n="c_h_table">Which Tool Should You Use?</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th data-i18n="th_tool">Tool</th><th data-i18n="th_in">You upload</th><th data-i18n="th_out">You get</th><th data-i18n="th_best">Best for</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="index.html" data-page="index.html" data-i18n="tab_jpg2word">JPG to Word</a></td><td data-i18n="t_jpg">JPG image</td><td data-i18n="t_docx">Word file (.docx)</td><td data-i18n="b1">Photos, scanned pages</td></tr>
+            <tr><td><a href="png-to-word.html" data-page="png-to-word.html" data-i18n="tab_png2word">PNG to Word</a></td><td data-i18n="t_png">PNG image</td><td data-i18n="t_docx">Word file (.docx)</td><td data-i18n="b2">Screenshots</td></tr>
+            <tr class="current"><td><a href="word-to-png.html" data-page="word-to-png.html" data-i18n="tab_word2png">Word to PNG</a></td><td data-i18n="t_docx">Word file (.docx)</td><td data-i18n="t_pngpage">PNG image for each page</td><td data-i18n="b3">Sharp text and graphics</td></tr>
+            <tr><td><a href="word-to-jpg.html" data-page="word-to-jpg.html" data-i18n="tab_word2jpg">Word to JPG</a></td><td data-i18n="t_docx">Word file (.docx)</td><td data-i18n="t_jpgpage">JPG image for each page</td><td data-i18n="b4">Small files, easy sharing</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 data-i18n="c_h_faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary data-i18n="word2png_fq1">Can I convert old .doc files?</summary><p data-i18n="word2png_fa1">This tool works with .docx files (Word 2007 and newer). Open an old .doc file in Word and save it as .docx first.</p></details>
+        <details><summary data-i18n="word2png_fq2">Will the PNG look exactly like my Word document?</summary><p data-i18n="word2png_fa2">Text, images, tables and formatting are kept. Very complex layouts, or special fonts that are not on your device, may look slightly different.</p></details>
+        <details><summary data-i18n="q5">Is this converter free?</summary><p data-i18n="a5">Yes. It is free to use, with no sign-up and no watermark.</p></details>
+        <details><summary data-i18n="q6">Are my files uploaded to a server?</summary><p data-i18n="a6">No. All conversions happen in your browser, on your own device.</p></details>
+        <details><summary data-i18n="q7">Does it work on mobile?</summary><p data-i18n="a7">Yes. It works in modern browsers on Android phones, iPhones, tablets and computers.</p></details>
+      </div>
+
+      <h2 data-i18n="c_h_privacy">Your Privacy</h2>
+      <p data-i18n="c_p_privacy">Your privacy is our priority. This converter does all of its work inside your web browser, so your files are never sent to us or to anyone else.</p>
+      <ul>
+        <li data-i18n-html="p_li1_html"><strong>Nothing gets uploaded:</strong> your images and documents are read and converted on your computer or phone.</li>
+        <li data-i18n-html="p_li2_html"><strong>Local processing:</strong> the conversion runs on your own device, not on a remote server.</li>
+        <li data-i18n-html="p_li3_html"><strong>We never see your files:</strong> since your files never reach our servers, we cannot view, keep or share them.</li>
+        <li data-i18n-html="p_li4_html"><strong>Your originals stay safe:</strong> the tool creates new files and leaves your original files unchanged.</li>
+      </ul>
+      <p data-i18n="c_p_privacy2">Because your files never travel over the internet, you can safely convert personal photos, ID scans or work documents.</p>
+    </div>
+  </article>
+
+  <!-- ========== Footer ========== -->
+  <footer class="footer">
+    <nav class="footer-links">
+      <a href="index.html" data-page="index.html" data-i18n="tab_jpg2word">JPG to Word</a>
+      <a href="png-to-word.html" data-page="png-to-word.html" data-i18n="tab_png2word">PNG to Word</a>
+      <a href="word-to-png.html" data-page="word-to-png.html" data-i18n="tab_word2png">Word to PNG</a>
+      <a href="word-to-jpg.html" data-page="word-to-jpg.html" data-i18n="tab_word2jpg">Word to JPG</a>
+    </nav>
+    <p class="copy">© <span id="year"></span> JPG to Word Converter · <span data-i18n="f_copy">All conversions happen on your device.</span></p>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <div id="renderStage" aria-hidden="true"></div>
+
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docx-preview@0.3.2/dist/docx-preview.min.js"></script>
+  <script>window.DocxPreview = window.docx;</script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+  <script src="i18n.js"></script>
+  <script src="content.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
